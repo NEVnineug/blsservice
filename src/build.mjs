@@ -838,7 +838,7 @@ L = 'uk'; P = '/';
   let html = page404();
   html = html.replace(/<link rel="stylesheet" href="\/(assets[^"]+)">/, (m) => RS + dw(m));
   html = html.replace(/<script src="\/(assets[^"]+)"( defer)?><\/script>/g, (m) => dw(m.replace(' defer', '')));
-  html = html.replace('<script>window.BLS_I18N', `<script>(function(){if(R==='/')return;document.querySelectorAll('[href^="/"],[src^="/"]').forEach(function(e){['href','src'].forEach(function(a){var v=e.getAttribute(a);if(v&&v.charAt(0)==='/'&&v.charAt(1)!=='/')e.setAttribute(a,R+v.slice(1));});});})();</script>\n<script>window.BLS_I18N`);
+  html = html.replace('<script>window.BLS_I18N', `<script>(function(){if(R==='/')return;document.querySelectorAll('[href^="/"],[src^="/"]').forEach(function(e){['href','src'].forEach(function(a){var v=e.getAttribute(a);if(v&&v.charAt(0)==='/'&&v.charAt(1)!=='/'&&v.indexOf(R)!==0)e.setAttribute(a,R+v.slice(1));});});})();</script>\n<script>window.BLS_I18N`);
   write('404.html', html);
 }
 
