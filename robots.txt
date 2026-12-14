@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://blsservice.com.ua/sitemap.xml
