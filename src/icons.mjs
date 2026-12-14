@@ -1,10 +1,10 @@
 // 24×24 stroke icons (rendered into an inline <symbol> sprite)
 export const ICONS = {
   phone: '<path d="M5.2 3.5h3.1l1.6 4.1-2.1 1.3a11.5 11.5 0 0 0 5.3 5.3l1.3-2.1 4.1 1.6v3.1a2 2 0 0 1-2.2 2A16.4 16.4 0 0 1 3.2 5.7a2 2 0 0 1 2-2.2Z"/>',
-  arrow: '<path d="M4 12h15"/><path d="m13 6 6 6-6 6"/>',
-  'arrow-left': '<path d="M20 12H5"/><path d="m11 6-6 6 6 6"/>',
+  arrow: '<path d="m9 5 7 7-7 7"/>',
+  'arrow-left': '<path d="m15 5-7 7 7 7"/>',
   chevron: '<path d="m6 9 6 6 6-6"/>',
-  menu: '<path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/>',
+  menu: '<path d="M3.5 7h17"/><path d="M3.5 12h17"/><path d="M3.5 17h17"/>',
   close: '<path d="M6 6l12 12"/><path d="M18 6 6 18"/>',
   check: '<path d="m4.5 12.5 4.5 4.5L19.5 6.5"/>',
   pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/>',

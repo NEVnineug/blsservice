@@ -140,7 +140,7 @@ ${ANALYTICS}
 
 function sprite() {
   return `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${Object.entries(ICONS)
-    .map(([k, v]) => `<symbol id="i-${k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${v}</symbol>`)
+    .map(([k, v]) => `<symbol id="i-${k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${v}</symbol>`)
     .join('')}</svg>`;
 }
 
@@ -311,27 +311,52 @@ function i18n() {
 function sectionHero() {
   return `<section class="hero" aria-labelledby="hero-title">
   <div class="hero__media">${img('engine', '', { eager: true, sizes: '100vw' })}</div>
-  <div class="container">
-    <div class="hero__grid">
-      <div>
-        <p class="eyebrow on-dark" ${reveal()}>${T('Автосервіс у Києві · з 2012 року', 'Автосервис в Киеве · с 2012 года')}</p>
-        <h1 class="display hero__title" id="hero-title" ${reveal(0.05)}>${T('Ремонт і обслуговування', 'Ремонт и обслуживание')} <span class="brands"><span class="nw">BMW, MINI</span> ${T('та', 'и')} <span class="nw">ROLLS-ROYCE</span></span></h1>
-        <p class="lead on-dark hero__lead" ${reveal(0.12)}>${T('Повний спектр робіт — від комп’ютерної діагностики до капітального ремонту двигуна. Лише оригінальні запчастини, спецінструмент і гарантія на всі роботи.', 'Полный спектр работ — от компьютерной диагностики до капитального ремонта двигателя. Только оригинальные запчасти, специнструмент и гарантия на все работы.')}</p>
-        <div class="hero__ctas" ${reveal(0.18)}>
-          <button class="btn btn--primary btn--lg" type="button" data-book>${T('Записатися на сервіс', 'Записаться на сервис')} ${ic('arrow')}</button>
-          <a class="btn btn--ghost-light btn--lg" href="tel:${tel0.tel}" data-track="phone">${ic('phone')} ${tel0.label}</a>
-        </div>
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <p class="eyebrow on-dark" ${reveal()}>${T('Автосервіс у Києві · з 2012 року', 'Автосервис в Киеве · с 2012 года')}</p>
+      <h1 class="display hero__title" id="hero-title" ${reveal(0.05)}><span class="hero__l1">${T('Ремонт і обслуговування', 'Ремонт и обслуживание')}</span> <span class="brands"><span class="nw">BMW, MINI</span> ${T('та', 'и')} <span class="nw">ROLLS-ROYCE</span></span></h1>
+      <p class="lead on-dark hero__lead" ${reveal(0.12)}>${T('Повний спектр робіт — від комп’ютерної діагностики до капітального ремонту двигуна. Лише оригінальні запчастини, спецінструмент і гарантія на всі роботи.', 'Полный спектр работ — от компьютерной диагностики до капитального ремонта двигателя. Только оригинальные запчасти, специнструмент и гарантия на все работы.')}</p>
+      <div class="hero__ctas" ${reveal(0.18)}>
+        <button class="btn btn--primary btn--lg" type="button" data-book>${T('Записатися на сервіс', 'Записаться на сервис')}</button>
+        <a class="btn btn--ghost-light btn--lg" href="tel:${tel0.tel}" data-track="phone">${ic('phone')} ${tel0.label}</a>
       </div>
-      <div class="hero__form" ${reveal(0.2)}>${bookingForm({ id: 'hero', or: false })}</div>
     </div>
-  </div>
-  <div class="container">
-    <ul class="hero__facts">
+    <ul class="hero__facts" ${reveal(0.22)}>
       <li class="hero__fact"><b>2012</b><span>${T('рік, з якого ремонтуємо BMW', 'год, с которого ремонтируем BMW')}</span></li>
       <li class="hero__fact"><b>2 ${T('СТО', 'СТО')}</b><span>${T('на лівому та правому березі Києва', 'на левом и правом берегу Киева')}</span></li>
       <li class="hero__fact"><b>${T('Оригінал', 'Оригинал')}</b><span>${T('лише оригінальні запчастини', 'только оригинальные запчасти')}</span></li>
       <li class="hero__fact"><b>${T('Гарантія', 'Гарантия')}</b><span>${T('на всі виконані роботи', 'на все выполненные работы')}</span></li>
     </ul>
+  </div>
+</section>
+${quickBar()}`;
+}
+
+// BMW-style horizontal booking bar right under the hero
+function quickBar() {
+  const f = (k) => `bar-${k}`;
+  return `<section class="qbar" aria-labelledby="qbar-title">
+  <div class="container">
+    <div class="book book--bar">
+      <div class="qbar__head">
+        <span class="stripe" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div><h2 class="qbar__title" id="qbar-title">${T('Запис на сервіс', 'Запись на сервис')}</h2>
+        <p class="qbar__sub">${T('Передзвонимо та підберемо зручний час і СТО', 'Перезвоним и подберём удобное время и СТО')}</p></div>
+      </div>
+      <form class="form form--bar js-lead" novalidate data-form="bar">
+        <div class="field"><label for="${f('name')}">${T('Ваше ім’я', 'Ваше имя')}</label>
+          <input class="input" id="${f('name')}" name="name" type="text" autocomplete="name" placeholder="${T('Олександр', 'Александр')}" required minlength="2" maxlength="60">
+          <span class="field__err">${T('Вкажіть ім’я', 'Укажите имя')}</span></div>
+        <div class="field"><label for="${f('phone')}">${T('Телефон', 'Телефон')}</label>
+          <input class="input js-phone" id="${f('phone')}" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 (__) ___-__-__" required>
+          <span class="field__err">${T('Перевірте номер', 'Проверьте номер')}</span></div>
+        <div class="field"><label for="${f('service')}">${T('Послуга', 'Услуга')}</label>
+          <select class="input" id="${f('service')}" name="service">${serviceOptions()}</select></div>
+        <button class="btn btn--primary btn--lg" type="submit">${T('Записатися', 'Записаться')}</button>
+        <p class="form__note">${T('Натискаючи кнопку, ви погоджуєтеся на обробку контактних даних для зв’язку щодо запису.', 'Нажимая кнопку, вы соглашаетесь на обработку контактных данных для связи по поводу записи.')}</p>
+      </form>
+      <div class="form-success" role="status" aria-live="polite" tabindex="-1"></div>
+    </div>
   </div>
 </section>`;
 }
@@ -372,6 +397,10 @@ function sectionServices() {
         <a class="link-arrow" href="${href('services')}">${T('Усі послуги детально', 'Все услуги подробно')} ${ic('arrow')}</a>
       </div>
     </div>
+    <div class="tiles">
+      ${SERVICES.map((g, i) => `<a class="tile" href="${href('services', '#' + g.id)}" ${reveal(i * 0.06)}>${img(g.img, '', { sizes: '(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 25vw', max: 800 })}<span class="tile__body"><span class="tile__n">0${i + 1}</span><span class="tile__t">${t(g.title)}</span><span class="tile__more">${T('Детальніше', 'Подробнее')} ${ic('arrow')}</span></span></a>`).join('')}
+    </div>
+    <h3 class="svc__title" ${reveal()}>${T('Оберіть послугу — і запишіться в один клік', 'Выберите услугу — и запишитесь в один клик')}</h3>
     <div class="svc">
       <div>${svcGroup(base, 0)}</div>
       <div>${rest.map((g, i) => svcGroup(g, i + 1)).join('')}</div>
