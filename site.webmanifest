@@ -2,11 +2,11 @@
   "name": "BLS SERVICE — автосервіс BMW, MINI, ROLLS-ROYCE",
   "short_name": "BLS SERVICE",
   "icons": [
-    { "src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ],
   "theme_color": "#0b0d12",
   "background_color": "#0b0d12",
   "display": "standalone",
-  "start_url": "/"
+  "start_url": "./"
 }

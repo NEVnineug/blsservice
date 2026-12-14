@@ -825,8 +825,22 @@ for (const lang of ['uk', 'ru']) {
   }
 }
 // 404 uses absolute asset paths so it works from any URL depth
+// On a GitHub Pages project site (user.github.io/<repo>/) the root is /<repo>/,
+// so the 404 page resolves its root at runtime: R = '/' in production.
 L = 'uk'; P = '/';
-write('404.html', page404());
+{
+  const RS = `<script>window.R=/\\.github\\.io$/.test(location.hostname)?'/'+location.pathname.split('/')[1]+'/':'/';</script>`;
+  // '<link href="/assets/x">' → document.write('<link href="' + R + 'assets/x">')
+  const dw = (tag) => {
+    const [pre, rest] = tag.split('"/assets/');
+    return `<script>document.write('${pre.replace(/'/g, "\\'")}"'+R+'assets/${rest.replace(/'/g, "\\'").replace(/<\//g, '<\\/')}')</script>`;
+  };
+  let html = page404();
+  html = html.replace(/<link rel="stylesheet" href="\/(assets[^"]+)">/, (m) => RS + dw(m));
+  html = html.replace(/<script src="\/(assets[^"]+)"( defer)?><\/script>/g, (m) => dw(m.replace(' defer', '')));
+  html = html.replace('<script>window.BLS_I18N', `<script>(function(){if(R==='/')return;document.querySelectorAll('[href^="/"],[src^="/"]').forEach(function(e){['href','src'].forEach(function(a){var v=e.getAttribute(a);if(v&&v.charAt(0)==='/'&&v.charAt(1)!=='/')e.setAttribute(a,R+v.slice(1));});});})();</script>\n<script>window.BLS_I18N`);
+  write('404.html', html);
+}
 
 // sitemap + robots
 const today = new Date().toISOString().slice(0, 10);
